@@ -276,7 +276,7 @@ const App = () => {
           arr[minIdx] = temp;
         }
         
-        // Mark sorted element
+       // Mark sorted element
         arr[i].color = themes[colorTheme].sorted;
         
         // Reset colors
