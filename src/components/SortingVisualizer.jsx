@@ -97,7 +97,7 @@
 
 
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect ,useRef} from 'react';
 import { bubbleSort } from '../algorithms/sorting/bubbleSort';
 import { selectionSort } from '../algorithms/sorting/selectionSort';
 import { insertionSort } from '../algorithms/sorting/insertionSort';
@@ -106,7 +106,7 @@ import { mergeSort } from '../algorithms/sorting/mergeSort';
 import Controls from './Control';
 
 const App = () => {
-  // State management
+ 
   const [array, setArray] = useState([]);
   const [arraySize, setArraySize] = useState(50);
   const [algorithm, setAlgorithm] = useState('bubbleSort');
@@ -118,7 +118,7 @@ const App = () => {
   const [timeTaken, setTimeTaken] = useState(0);
   const animationRef = useRef(null);
 
-  // Color themes
+  
   const themes = {
     default: {
       primary: '#3b82f6',
