@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 
 // Import algorithms from your folder
 import { dijkstra, getNodesInShortestPathOrder as dijkstraShortest } from "../algorithms/pathfinding/dijkstra";
-import { astar } from "../algorithms/pathfinding/astar";
+import { astar } from "../algorithms/pathfinding/aStar";
 import { bfs } from "../algorithms/pathfinding/bfs";
 import { dfs } from "../algorithms/pathfinding/dfs";
 
