@@ -1,35 +1,51 @@
-export function mergeSort(arr) {
-  const animations = [];
-  if (arr.length <= 1) return [arr];
-  const aux = [...arr];
-  mergeSortHelper(arr, 0, arr.length - 1, aux, animations);
-  return animations;
-}
+export async function mergeSort(
+  arr,
+  setArray,
+  setComparisons,
+  setSwaps,
+  speed,
+  theme
+) {
+  let comparisons = 0;
+  let swaps = 0;
 
-function mergeSortHelper(main, start, end, aux, animations) {
-  if (start >= end) return;
-  const mid = Math.floor((start + end) / 2);
-  mergeSortHelper(aux, start, mid, main, animations);
-  mergeSortHelper(aux, mid + 1, end, main, animations);
-  merge(main, start, mid, end, aux, animations);
-}
+  async function merge(start, mid, end) {
+    let left = arr.slice(start, mid + 1);
+    let right = arr.slice(mid + 1, end + 1);
 
-function merge(main, start, mid, end, aux, animations) {
-  let i = start, j = mid + 1, k = start;
-  while (i <= mid && j <= end) {
-    if (aux[i] <= aux[j]) {
-      main[k++] = aux[i++];
-    } else {
-      main[k++] = aux[j++];
+    let i = 0, j = 0, k = start;
+
+    while (i < left.length && j < right.length) {
+      comparisons++;
+      left[i].color = right[j].color = theme.comparing;
+      setArray([...arr]);
+      await new Promise((resolve) => setTimeout(resolve, speed));
+
+      if (left[i].value <= right[j].value) {
+        arr[k++] = left[i++];
+      } else {
+        arr[k++] = right[j++];
+        swaps++;
+      }
+      setArray([...arr]);
     }
-    animations.push([...main]);
+
+    while (i < left.length) arr[k++] = left[i++];
+    while (j < right.length) arr[k++] = right[j++];
   }
-  while (i <= mid) {
-    main[k++] = aux[i++];
-    animations.push([...main]);
+
+  async function divide(start, end) {
+    if (start >= end) return;
+    let mid = Math.floor((start + end) / 2);
+    await divide(start, mid);
+    await divide(mid + 1, end);
+    await merge(start, mid, end);
   }
-  while (j <= end) {
-    main[k++] = aux[j++];
-    animations.push([...main]);
-  }
+
+  await divide(0, arr.length - 1);
+
+  arr.forEach((bar) => (bar.color = theme.sorted));
+  setArray([...arr]);
+  setComparisons(comparisons);
+  setSwaps(swaps);
 }

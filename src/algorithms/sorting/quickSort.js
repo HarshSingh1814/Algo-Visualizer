@@ -1,29 +1,50 @@
-export function quickSort(arr) {
-  const animations = [];
-  const a = [...arr];
-  quickSortHelper(a, 0, a.length - 1, animations);
-  return animations;
-}
+export async function quickSort(
+  arr,
+  setArray,
+  setComparisons,
+  setSwaps,
+  speed,
+  theme
+) {
+  let comparisons = 0;
+  let swaps = 0;
 
-function quickSortHelper(a, low, high, animations) {
-  if (low < high) {
-    const pivotIdx = partition(a, low, high, animations);
-    quickSortHelper(a, low, pivotIdx - 1, animations);
-    quickSortHelper(a, pivotIdx + 1, high, animations);
+  async function partition(low, high) {
+    let pivot = arr[high];
+    pivot.color = theme.comparing;
+    let i = low - 1;
+
+    for (let j = low; j < high; j++) {
+      comparisons++;
+      arr[j].color = theme.comparing;
+      setArray([...arr]);
+      await new Promise((resolve) => setTimeout(resolve, speed));
+
+      if (arr[j].value < pivot.value) {
+        i++;
+        swaps++;
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      arr[j].color = theme.primary;
+    }
+
+    [arr[i + 1], arr[high]] = [arr[high], arr[i + 1]];
+    swaps++;
+    return i + 1;
   }
-}
 
-function partition(a, low, high, animations) {
-  const pivot = a[high];
-  let i = low - 1;
-  for (let j = low; j < high; j++) {
-    if (a[j] < pivot) {
-      i++;
-      [a[i], a[j]] = [a[j], a[i]];
-      animations.push([...a]);
+  async function quick(low, high) {
+    if (low < high) {
+      let pi = await partition(low, high);
+      await quick(low, pi - 1);
+      await quick(pi + 1, high);
     }
   }
-  [a[i + 1], a[high]] = [a[high], a[i + 1]];
-  animations.push([...a]);
-  return i + 1;
+
+  await quick(0, arr.length - 1);
+
+  arr.forEach((bar) => (bar.color = theme.sorted));
+  setArray([...arr]);
+  setComparisons(comparisons);
+  setSwaps(swaps);
 }

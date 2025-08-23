@@ -21,19 +21,39 @@
 
 //   return animations;
 // }
-export function insertionSort(arr) {
-  const animations = [];
-  const a = [...arr];
-  for (let i = 1; i < a.length; i++) {
-    let key = a[i];
+export async function insertionSort(
+  arr,
+  setArray,
+  setComparisons,
+  setSwaps,
+  speed,
+  theme
+) {
+  let comparisons = 0;
+  let swaps = 0;
+  const n = arr.length;
+
+  for (let i = 1; i < n; i++) {
+    let key = arr[i];
     let j = i - 1;
-    while (j >= 0 && a[j] > key) {
-      a[j + 1] = a[j];
+
+    while (j >= 0 && arr[j].value > key.value) {
+      comparisons++;
+      arr[j + 1] = arr[j];
+      arr[j + 1].color = theme.comparing;
+      setArray([...arr]);
+      await new Promise((resolve) => setTimeout(resolve, speed));
+
+      arr[j + 1].color = theme.primary;
+      swaps++;
       j--;
-      animations.push([...a]);
     }
-    a[j + 1] = key;
-    animations.push([...a]);
+    arr[j + 1] = key;
   }
-  return animations;
+
+  // Mark all sorted
+  arr.forEach((bar) => (bar.color = theme.sorted));
+  setArray([...arr]);
+  setComparisons(comparisons);
+  setSwaps(swaps);
 }
