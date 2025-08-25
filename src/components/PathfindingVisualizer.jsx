@@ -5,8 +5,6 @@ import { dijkstra, getNodesInShortestPathOrder as dijkstraShortest } from "../al
 import { astar } from "../algorithms/pathfinding/aStar";
 import { bfs } from "../algorithms/pathfinding/bfs";
 import { dfs } from "../algorithms/pathfinding/dfs";
-import PathfindingControls from "./PathfindingControls";
-import "./PathfindingVisualizer.css";
 
 
 const NUM_ROWS = 20;
@@ -385,26 +383,96 @@ export default function PathfindingVisualizer() {
     else if (node.isEnd) className += " node-end bg-red-500";
     else if (node.isWall) className += " node-wall bg-gray-800";
     else className += " node-empty bg-white";
-
     return className;
   };
 
   /* -------------------------- Render UI ----------------------------- */
   return (
     <div className="max-w-7xl mx-auto p-4">
+      <header className="mb-6">
+        <h1 className="text-3xl font-semibold text-gray-900">Pathfinding Visualizer</h1>
+        <p className="text-sm text-gray-600">Interactive visualizer — draw walls, move start/end, and compare algorithms.</p>
+      </header>
+
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-        <PathfindingControls
-          algorithm={algorithm}
-          setAlgorithm={setAlgorithm}
-          speedKey={speedKey}
-          setSpeedKey={setSpeedKey}
-          isAnimating={isAnimating}
-          visualize={visualize}
-          clearPath={clearPath}
-          resetGridFull={resetGridFull}
-          generateMaze={generateMaze}
-          stats={stats}
-        />
+        {/* Controls */}
+        <aside className="lg:col-span-1 bg-white p-4 rounded-lg shadow">
+          <div className="space-y-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Algorithm</label>
+              <select
+                className="w-full p-2 border rounded-md"
+                value={algorithm}
+                onChange={(e) => setAlgorithm(e.target.value)}
+                disabled={isAnimating}
+              >
+                <option value="astar">A* Search</option>
+                <option value="dijkstra">Dijkstra's</option>
+                <option value="bfs">Breadth-First Search</option>
+                <option value="dfs">Depth-First Search</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Speed</label>
+              <select
+                className="w-full p-2 border rounded-md"
+                value={speedKey}
+                onChange={(e) => setSpeedKey(e.target.value)}
+                disabled={isAnimating}
+              >
+                <option value="slow">Slow</option>
+                <option value="medium">Medium</option>
+                <option value="fast">Fast</option>
+                <option value="instant">Instant</option>
+              </select>
+            </div>
+
+            <div className="grid grid-cols-1 gap-2">
+              <button
+                onClick={visualize}
+                className={`px-3 py-2 rounded-md text-white font-medium ${isAnimating ? "bg-gray-300 cursor-not-allowed" : "bg-green-600 hover:bg-green-700"}`}
+                disabled={isAnimating}
+              >
+                Visualize
+              </button>
+              <button
+                onClick={clearPath}
+                className={`px-3 py-2 rounded-md text-white font-medium ${isAnimating ? "bg-gray-300 cursor-not-allowed" : "bg-blue-600 hover:bg-blue-700"}`}
+                disabled={isAnimating}
+              >
+                Clear Path
+              </button>
+
+              <button
+                onClick={resetGridFull}
+                className={`px-3 py-2 rounded-md text-white font-medium ${isAnimating ? "bg-gray-300 cursor-not-allowed" : "bg-yellow-600 hover:bg-yellow-700"}`}
+                disabled={isAnimating}
+              >
+                Reset Grid
+              </button>
+              <button
+                onClick={generateMaze}
+                className={`px-3 py-2 rounded-md text-white font-medium ${isAnimating ? "bg-gray-300 cursor-not-allowed" : "bg-purple-600 hover:bg-purple-700"}`}
+                disabled={isAnimating}
+              >
+                Generate Maze
+              </button>
+            </div>
+
+            <div className="bg-gray-50 p-3 rounded-md">
+              <h3 className="text-sm font-medium text-gray-700 mb-2">Statistics</h3>
+              <div className="text-sm text-gray-700 space-y-1">
+                <div className="flex justify-between"><span>Visited</span><strong>{stats.visitedNodes}</strong></div>
+                <div className="flex justify-between"><span>Path Length</span><strong>{stats.pathLength}</strong></div>
+                <div className="flex justify-between"><span>Time</span><strong>{stats.timeTaken.toFixed(2)}s</strong></div>
+              </div>
+            </div>
+            <div className="text-xs text-gray-500">
+              Tip: Drag the green (start) or red (end) nodes to reposition them. Click+drag to draw walls.
+            </div>
+          </div>
+        </aside>
 
         {/* Grid */}
         <main className="lg:col-span-3">
@@ -438,6 +506,23 @@ export default function PathfindingVisualizer() {
         </main>
       </div>
 
+      {/* Instructions */}
+      <section className="mt-6 p-4 bg-gray-50 rounded-lg">
+        <h2 className="text-lg font-semibold text-gray-800 mb-2">Instructions</h2>
+        <ul className="list-disc pl-5 text-gray-700 space-y-1">
+          <li>Click and drag to draw walls. Click again to remove.</li>
+          <li>Drag the start (green) or end (red) nodes to move them.</li>
+          <li>Select algorithm & speed, then click Visualize.</li>
+          <li>Generate Maze creates a perfect maze (randomized DFS).</li>
+        </ul>
+      </section>
+
+      {/* Minimal styles for visited/path - you can move to CSS file */}
+      <style>{`
+        .node-visited { background-color: rgba(59,130,246,0.6) !important; } /* blue-500 */
+        .node-path { background-color: rgba(234,88,12,0.85) !important; } /* orange */
+        .node-wall { background-color: #1f2937 !important; } /* gray-800 */
+      `}</style>
     </div>
   );
 }

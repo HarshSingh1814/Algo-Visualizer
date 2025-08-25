@@ -27,9 +27,7 @@ export async function insertionSort(
   setComparisons,
   setSwaps,
   speed,
-  theme,
-  setCurrentLine,
-  delay
+  theme
 ) {
   let comparisons = 0;
   let swaps = 0;
@@ -40,12 +38,11 @@ export async function insertionSort(
     let j = i - 1;
 
     while (j >= 0 && arr[j].value > key.value) {
-      setCurrentLine(20);
       comparisons++;
       arr[j + 1] = arr[j];
       arr[j + 1].color = theme.comparing;
       setArray([...arr]);
-      await delay(speed);
+      await new Promise((resolve) => setTimeout(resolve, speed));
 
       arr[j + 1].color = theme.primary;
       swaps++;
@@ -59,5 +56,4 @@ export async function insertionSort(
   setArray([...arr]);
   setComparisons(comparisons);
   setSwaps(swaps);
-  setCurrentLine(null);
 }
