@@ -20,7 +20,9 @@ export async function bubbleSort(
   setComparisons,
   setSwaps,
   speed,
-  theme
+  theme,
+  setCurrentLine,
+  delay
 ) {
   const n = arr.length;
   let comparisons = 0;
@@ -28,15 +30,17 @@ export async function bubbleSort(
 
   for (let i = 0; i < n - 1; i++) {
     for (let j = 0; j < n - i - 1; j++) {
+      setCurrentLine(18);
       comparisons++;
 
       // Highlight comparing
       arr[j].color = theme.comparing;
       arr[j + 1].color = theme.comparing;
       setArray([...arr]);
-      await new Promise((resolve) => setTimeout(resolve, speed));
+      await delay(speed);
 
       if (arr[j].value > arr[j + 1].value) {
+        setCurrentLine(28);
         swaps++;
         [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];
       }
@@ -56,4 +60,5 @@ export async function bubbleSort(
   setArray([...arr]);
   setComparisons(comparisons);
   setSwaps(swaps);
+  setCurrentLine(null);
 }

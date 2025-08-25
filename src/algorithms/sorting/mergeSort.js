@@ -4,7 +4,9 @@ export async function mergeSort(
   setComparisons,
   setSwaps,
   speed,
-  theme
+  theme,
+  setCurrentLine,
+  delay
 ) {
   let comparisons = 0;
   let swaps = 0;
@@ -16,12 +18,14 @@ export async function mergeSort(
     let i = 0, j = 0, k = start;
 
     while (i < left.length && j < right.length) {
+      setCurrentLine(20);
       comparisons++;
       left[i].color = right[j].color = theme.comparing;
       setArray([...arr]);
-      await new Promise((resolve) => setTimeout(resolve, speed));
+      await delay(speed);
 
       if (left[i].value <= right[j].value) {
+        setCurrentLine(27);
         arr[k++] = left[i++];
       } else {
         arr[k++] = right[j++];
@@ -36,6 +40,7 @@ export async function mergeSort(
 
   async function divide(start, end) {
     if (start >= end) return;
+    setCurrentLine(45);
     let mid = Math.floor((start + end) / 2);
     await divide(start, mid);
     await divide(mid + 1, end);
@@ -48,4 +53,5 @@ export async function mergeSort(
   setArray([...arr]);
   setComparisons(comparisons);
   setSwaps(swaps);
+  setCurrentLine(null);
 }

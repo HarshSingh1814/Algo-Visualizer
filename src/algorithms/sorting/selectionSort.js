@@ -21,7 +21,9 @@ export async function selectionSort(
   setComparisons,
   setSwaps,
   speed,
-  theme
+  theme,
+  setCurrentLine,
+  delay
 ) {
   let comparisons = 0;
   let swaps = 0;
@@ -32,12 +34,14 @@ export async function selectionSort(
     arr[i].color = theme.comparing;
 
     for (let j = i + 1; j < n; j++) {
+      setCurrentLine(21);
       comparisons++;
       arr[j].color = theme.comparing;
       setArray([...arr]);
-      await new Promise((resolve) => setTimeout(resolve, speed));
+      await delay(speed);
 
       if (arr[j].value < arr[minIdx].value) {
+        setCurrentLine(28);
         minIdx = j;
       }
 
@@ -45,6 +49,7 @@ export async function selectionSort(
     }
 
     if (minIdx !== i) {
+      setCurrentLine(36);
       swaps++;
       [arr[i], arr[minIdx]] = [arr[minIdx], arr[i]];
     }
@@ -56,4 +61,5 @@ export async function selectionSort(
   setArray([...arr]);
   setComparisons(comparisons);
   setSwaps(swaps);
+  setCurrentLine(null);
 }
